@@ -1,0 +1,7 @@
+#!/bin/bash
+# Runs before the app is written. Downloads and verifies ffmpeg and whisper for this Mac.
+# If anything fails, this exits non-zero and the installer stops without installing the app.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+echo "STRESS Clip: checking macOS version and downloading prerequisites before installing."
+"$HERE/fetch-prereqs.sh"

@@ -1,0 +1,18 @@
+# Build output and local files
+build/
+.build/
+DerivedData/
+*.dmg
+*.pkg
+*.zip
+.DS_Store
+._*
+.swiftpm/xcode/xcuserdata/
+.swiftpm/configuration/xcuserdata/
+xcuserdata/
+# Prebuilt tool archives are published as release assets, not committed
+*.tar.gz
+# Brand assets: watermark image, rotation gif and outro video are proprietary
+scripts/stress-mark.png
+scripts/stress-rotation.gif
+*.mov

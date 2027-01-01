@@ -1,0 +1,21 @@
+#!/bin/bash
+# Runs after the app is written. Moves the verified ffmpeg and whisper files into the app bundle.
+set -euo pipefail
+APP="${STRESS_APP_PATH:-/Applications/stressclip.app}"
+STAGE="${STRESS_STAGE_PATH:-/private/var/tmp/stressclip-prereqs}"
+
+[ -d "$STAGE/bin" ] || { echo "STRESS Clip: prerequisites were not staged; reinstall the app." >&2; exit 1; }
+[ -d "$APP/Contents" ] || { echo "STRESS Clip: app not found at $APP." >&2; exit 1; }
+
+mkdir -p "$APP/Contents/Resources/bin" "$APP/Contents/Frameworks"
+cp -f "$STAGE/bin/"* "$APP/Contents/Resources/bin/"
+if [ -d "$STAGE/Frameworks" ]; then
+  cp -f "$STAGE/Frameworks/"*.dylib "$APP/Contents/Frameworks/" 2>/dev/null || true
+fi
+chmod 755 "$APP/Contents/Resources/bin/"*
+# Installed files must not keep the download quarantine flag.
+xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
+# The tools were added after the app was signed, so re-sign the whole bundle to keep it valid.
+codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || { echo "STRESS Clip: could not re-sign the app." >&2; exit 1; }
+rm -rf "$STAGE"
+echo "STRESS Clip: prerequisites installed."

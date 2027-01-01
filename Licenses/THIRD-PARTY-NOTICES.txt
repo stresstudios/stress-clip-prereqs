@@ -1,0 +1,32 @@
+STRESS Clip - third-party notices
+=================================
+
+STRESS Clip bundles the command-line tools below. Each one keeps its own license.
+The full license texts are in the folders next to this file.
+
+1. ffmpeg 9.1 (ffmpeg/)
+   License: GNU GPL version 2 or later (the build uses --enable-gpl). Texts: ffmpeg/COPYING.GPLv2, ffmpeg/COPYING.GPLv3, ffmpeg/LICENSE.md
+   Corresponding source: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+   SHA-256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+   Build recipe: prereq-build/build.sh (configure flags are listed there).
+
+2. x264 (x264/)
+   License: GNU GPL version 2 or later. Text: x264/COPYING.GPLv2
+   Corresponding source: https://code.videolan.org/videolan/x264.git at commit b35605ace3ddf7c1a5d67a2eb553f034aef41d55
+   x264 is linked into ffmpeg, which is why the ffmpeg build is under the GPL.
+
+3. whisper.cpp 1.9.6 and ggml (whisper.cpp/)
+   License: MIT. Text: whisper.cpp/LICENSE
+   Corresponding source: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
+   SHA-256: 7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445
+
+4. Whisper speech model ggml-small.en.bin
+   The model weights come from OpenAI's Whisper project (MIT license), converted to the ggml format used by whisper.cpp.
+
+What you must do when you redistribute STRESS Clip
+- Keep this notice and the license texts with any copy of the app or installer.
+- For the GPL parts (ffmpeg and x264), give the corresponding source code. The upstream sources are listed above, and the build recipe is in the project's prereq-build/ folder. Anyone who asks for the source can get it from the project repository.
+- Do not remove the license or copyright lines from the bundled tools.
+
+Not open source
+- The STRESS brand marks, the watermark image and the outro video are proprietary. All rights reserved. They are not covered by the licenses above.
