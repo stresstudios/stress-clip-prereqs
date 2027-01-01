@@ -34,14 +34,14 @@ The version comes from `scripts/Info.plist` (`CFBundleShortVersionString`).
 
 The installer downloads prebuilt ffmpeg and whisper-cli archives during the install step. It checks the macOS version and the SHA-256 of each archive before it installs anything.
 
-Hosted archives: GitHub release `prereqs-1` in this repository. Current versions:
+Hosted archives: GitHub release `prereqs-1` on the public repository [stresstudios/stress-clip-prereqs-archive](https://github.com/stresstudios/stress-clip-prereqs-archive). Current versions:
 
 | Tool | Version | Minimum macOS | Archive | SHA-256 |
 |---|---|---|---|---|
 | ffmpeg | 9.1 | 13.0 | ffmpeg-9.1-macos13.0-arm64.tar.gz | 397e8cb8e5375bc82a018c1d9b1a66f632a8c2eaf0de3268fc8651094bd3e64c |
 | whisper-cli (whisper.cpp) | 1.9.6 | 13.0 | whisper-1.9.6-macos13.0-arm64.tar.gz | 054b3a31007acd7568c283594c83c5e210a5a683991e75d1431ced43853f06f2 |
 
-To add a version, build it with `prereq-build/`, add a row to `scripts/prereqs/manifest.tsv`, and upload the archive to a new release.
+To add a version, build it with `prereq-build/`, add a row to `scripts/prereqs/manifest.tsv`, and upload the archive to a new release on the archive repository. The installer downloads without a login, so the archive repository must stay public.
 
 ## Licenses
 

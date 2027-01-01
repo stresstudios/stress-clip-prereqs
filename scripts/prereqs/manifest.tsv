@@ -12,5 +12,5 @@
 # The installer picks, per tool, the newest version whose min_macos <= this Mac and whose arch matches.
 #
 tool	version	min_macos	arch	sha256	url	size_mb
-ffmpeg	9.1	13.0	arm64	397e8cb8e5375bc82a018c1d9b1a66f632a8c2eaf0de3268fc8651094bd3e64c	https://github.com/stresstudios/stress-clip-prereqs/releases/download/prereqs-1/ffmpeg-9.1-macos13.0-arm64.tar.gz	17
-whisper	1.9.6	13.0	arm64	054b3a31007acd7568c283594c83c5e210a5a683991e75d1431ced43853f06f2	https://github.com/stresstudios/stress-clip-prereqs/releases/download/prereqs-1/whisper-1.9.6-macos13.0-arm64.tar.gz	17
+ffmpeg	9.1	13.0	arm64	397e8cb8e5375bc82a018c1d9b1a66f632a8c2eaf0de3268fc8651094bd3e64c	https://github.com/stresstudios/stress-clip-prereqs-archive/releases/download/prereqs-1/ffmpeg-9.1-macos13.0-arm64.tar.gz	17
+whisper	1.9.6	13.0	arm64	054b3a31007acd7568c283594c83c5e210a5a683991e75d1431ced43853f06f2	https://github.com/stresstudios/stress-clip-prereqs-archive/releases/download/prereqs-1/whisper-1.9.6-macos13.0-arm64.tar.gz	17
